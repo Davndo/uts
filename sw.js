@@ -1,4 +1,4 @@
-const CACHE = 'uap-v3';
+const CACHE = 'uap-v4';
 const ASET = ['./', './index.html', './manifest.json', './icon.svg', './uap_dl.ipynb', './uap_speechrec.ipynb', './uap-offline.html'];
 const TUNGGU = 3000;
 
