@@ -296,7 +296,11 @@ document.querySelectorAll('figure').forEach(function (f) {
   });
 });
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  var sudahAda = !!navigator.serviceWorker.controller, muat = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (sudahAda && !muat) { muat = true; location.reload(); }
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
 }
 </script>
 </body>
