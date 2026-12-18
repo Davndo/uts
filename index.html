@@ -31,6 +31,7 @@ pre{margin:0;padding:10px 12px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,Co
 <div class="dl">
 <a href="uap_dl.ipynb" download="uap_dl.ipynb">uap_dl.ipynb</a>
 <a href="uap_speechrec.ipynb" download="uap_speechrec.ipynb">uap_speechrec.ipynb</a>
+<a href="uap-offline.html" download="uap-offline.html">uap-offline.html</a>
 </div>
 <section id="dl">
 <h2>Deep Learning</h2>
@@ -302,6 +303,7 @@ if ('serviceWorker' in navigator) {
   });
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
 }
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
 </script>
 </body>
 </html>

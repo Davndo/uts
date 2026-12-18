@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>UAP</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23e4e4e4%22/%3E%3Cpath%20d%3D%22M18%2020h28M18%2032h28M18%2044h18%22%20stroke%3D%22%23777%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#333;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:18px;font-weight:600;margin:0 0 14px}
+h2{font-size:16px;font-weight:600;margin:36px 0 10px;padding-top:12px;border-top:1px solid #e4e4e4}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.dl a{color:#444;text-decoration:none;border:1px solid #d4d4d4;border-radius:4px;padding:7px 12px;font:13px ui-monospace,Menlo,Consolas,monospace;background:#fafafa}
+.dl a:hover{background:#f0f0f0}
+a:focus-visible,button:focus-visible{outline:2px solid #6b7c93;outline-offset:2px}
+figure{margin:0 0 12px;border:1px solid #e4e4e4;border-radius:4px;background:#fafafa;overflow:hidden}
+figcaption{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;border-bottom:1px solid #e4e4e4;font-size:12px;color:#666}
+button{font:12px system-ui,sans-serif;border:1px solid #d4d4d4;background:#fff;color:#444;border-radius:3px;padding:2px 9px;cursor:pointer}
+button:hover{background:#f0f0f0}
+pre{margin:0;padding:10px 12px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#222;tab-size:4}
+@media print{.dl,button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>UAP</h1>
+<div class="dl">
+<a href="data:application/x-ipynb+json;base64,ew0KICJjZWxscyI6IFsNCiAgew0KICAgImNlbGxfdHlwZSI6ICJjb2RlIiwNCiAgICJleGVjdXRpb25fY291bnQiOiBudWxsLA0KICAgIm1ldGFkYXRhIjoge30sDQogICAib3V0cHV0cyI6IFtdLA0KICAgInNvdXJjZSI6IFsNCiAgICAiaW1wb3J0IG9zXG4iLA0KICAgICJpbXBvcnQgbnVtcHkgYXMgbnBcbiIsDQogICAgImltcG9ydCB0ZW5zb3JmbG93IGFzIHRmXG4iLA0KICAgICJpbXBvcnQgbWF0cGxvdGxpYi5weXBsb3QgYXMgcGx0XG4iLA0KICAgICJmcm9tIHRlbnNvcmZsb3cua2VyYXMgaW1wb3J0IGxheWVyc1xuIiwNCiAgICAiZnJvbSB0ZW5zb3JmbG93LmtlcmFzLnV0aWxzIGltcG9ydCBsb2FkX2ltZywgaW1nX3RvX2FycmF5XG4iLA0KICAgICJmcm9tIHNrbGVhcm4ubW9kZWxfc2VsZWN0aW9uIGltcG9ydCB0cmFpbl90ZXN0X3NwbGl0Ig0KICAgXQ0KICB9LA0KICB7DQogICAiY2VsbF90eXBlIjogImNvZGUiLA0KICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsDQogICAibWV0YWRhdGEiOiB7fSwNCiAgICJvdXRwdXRzIjogW10sDQogICAic291cmNlIjogWw0KICAgICJJTUFHRV9ESVIgPSBcImltYWdlc1wiXG4iLA0KICAgICJJTUdfU0laRSA9IDY0XG4iLA0KICAgICJDSEFOTkVMUyA9IDNcbiIsDQogICAgIlNFRUQgPSA0MlxuIiwNCiAgICAiTUFYX0lNQUdFUyA9IDUwMDBcbiIsDQogICAgIlxuIiwNCiAgICAibmFtZXMgPSBzb3J0ZWQoZiBmb3IgZiBpbiBvcy5saXN0ZGlyKElNQUdFX0RJUikgaWYgZi5sb3dlcigpLmVuZHN3aXRoKChcIi5wbmdcIiwgXCIuanBnXCIsIFwiLmpwZWdcIikpKVs6TUFYX0lNQUdFU11cbiIsDQogICAgImltYWdlcyA9IG5wLnN0YWNrKFtcbiIsDQogICAgIiAgICBpbWdfdG9fYXJyYXkobG9hZF9pbWcob3MucGF0aC5qb2luKElNQUdFX0RJUiwgbiksIHRhcmdldF9zaXplPShJTUdfU0laRSwgSU1HX1NJWkUpKSlcbiIsDQogICAgIiAgICBmb3IgbiBpbiBuYW1lc1xuIiwNCiAgICAiXSkuYXN0eXBlKFwiZmxvYXQzMlwiKSAvIDI1NS4wXG4iLA0KICAgICJwcmludChpbWFnZXMuc2hhcGUpIg0KICAgXQ0KICB9LA0KICB7DQogICAiY2VsbF90eXBlIjogImNvZGUiLA0KICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsDQogICAibWV0YWRhdGEiOiB7fSwNCiAgICJvdXRwdXRzIjogW10sDQogICAic291cmNlIjogWw0KICAgICJCQVRDSF9TSVpFID0gMzJcbiIsDQogICAgIlxuIiwNCiAgICAieF90cmFpbiwgeF9yZXN0ID0gdHJhaW5fdGVzdF9zcGxpdChpbWFnZXMsIHRlc3Rfc2l6ZT0wLjIsIHJhbmRvbV9zdGF0ZT1TRUVEKVxuIiwNCiAgICAieF92YWwsIHhfdGVzdCA9IHRyYWluX3Rlc3Rfc3BsaXQoeF9yZXN0LCB0ZXN0X3NpemU9MC41LCByYW5kb21fc3RhdGU9U0VFRClcbiIsDQogICAgIlxuIiwNCiAgICAidHJhaW5fZHMgPSB0Zi5kYXRhLkRhdGFzZXQuZnJvbV90ZW5zb3Jfc2xpY2VzKHhfdHJhaW4pLnNodWZmbGUobGVuKHhfdHJhaW4pLCBzZWVkPVNFRUQpLmJhdGNoKEJBVENIX1NJWkUpXG4iLA0KICAgICJ2YWxfZHMgPSB0Zi5kYXRhLkRhdGFzZXQuZnJvbV90ZW5zb3Jfc2xpY2VzKHhfdmFsKS5iYXRjaChCQVRDSF9TSVpFKVxuIiwNCiAgICAidGVzdF9kcyA9IHRmLmRhdGEuRGF0YXNldC5mcm9tX3RlbnNvcl9zbGljZXMoeF90ZXN0KS5iYXRjaChCQVRDSF9TSVpFKVxuIiwNCiAgICAicHJpbnQobGVuKHhfdHJhaW4pLCBsZW4oeF92YWwpLCBsZW4oeF90ZXN0KSkiDQogICBdDQogIH0sDQogIHsNCiAgICJjZWxsX3R5cGUiOiAiY29kZSIsDQogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwNCiAgICJtZXRhZGF0YSI6IHt9LA0KICAgIm91dHB1dHMiOiBbXSwNCiAgICJzb3VyY2UiOiBbDQogICAgIkxBVEVOVF9ESU0gPSAzMlxuIiwNCiAgICAiU01BTEwgPSBJTUdfU0laRSAvLyA0XG4iLA0KICAgICJcbiIsDQogICAgImVuY19pbiA9IGxheWVycy5JbnB1dChzaGFwZT0oSU1HX1NJWkUsIElNR19TSVpFLCBDSEFOTkVMUykpXG4iLA0KICAgICJoID0gbGF5ZXJzLkNvbnYyRCgzMiwgMywgc3RyaWRlcz0yLCBwYWRkaW5nPVwic2FtZVwiLCBhY3RpdmF0aW9uPVwicmVsdVwiKShlbmNfaW4pXG4iLA0KICAgICJoID0gbGF5ZXJzLkNvbnYyRCg2NCwgMywgc3RyaWRlcz0yLCBwYWRkaW5nPVwic2FtZVwiLCBhY3RpdmF0aW9uPVwicmVsdVwiKShoKVxuIiwNCiAgICAiaCA9IGxheWVycy5GbGF0dGVuKCkoaClcbiIsDQogICAgIm11ID0gbGF5ZXJzLkRlbnNlKExBVEVOVF9ESU0pKGgpXG4iLA0KICAgICJsb2dfdmFyID0gbGF5ZXJzLkRlbnNlKExBVEVOVF9ESU0pKGgpXG4iLA0KICAgICJlbmNvZGVyID0gdGYua2VyYXMuTW9kZWwoZW5jX2luLCBbbXUsIGxvZ192YXJdLCBuYW1lPVwiZW5jb2RlclwiKVxuIiwNCiAgICAiZW5jb2Rlci5zdW1tYXJ5KCkiDQogICBdDQogIH0sDQogIHsNCiAgICJjZWxsX3R5cGUiOiAiY29kZSIsDQogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwNCiAgICJtZXRhZGF0YSI6IHt9LA0KICAgIm91dHB1dHMiOiBbXSwNCiAgICJzb3VyY2UiOiBbDQogICAgImRlY19pbiA9IGxheWVycy5JbnB1dChzaGFwZT0oTEFURU5UX0RJTSwpKVxuIiwNCiAgICAiaCA9IGxheWVycy5EZW5zZShTTUFMTCAqIFNNQUxMICogNjQsIGFjdGl2YXRpb249XCJyZWx1XCIpKGRlY19pbilcbiIsDQogICAgImggPSBsYXllcnMuUmVzaGFwZSgoU01BTEwsIFNNQUxMLCA2NCkpKGgpXG4iLA0KICAgICJoID0gbGF5ZXJzLkNvbnYyRFRyYW5zcG9zZSg2NCwgMywgc3RyaWRlcz0yLCBwYWRkaW5nPVwic2FtZVwiLCBhY3RpdmF0aW9uPVwicmVsdVwiKShoKVxuIiwNCiAgICAiaCA9IGxheWVycy5Db252MkRUcmFuc3Bvc2UoMzIsIDMsIHN0cmlkZXM9MiwgcGFkZGluZz1cInNhbWVcIiwgYWN0aXZhdGlvbj1cInJlbHVcIikoaClcbiIsDQogICAgImRlY19vdXQgPSBsYXllcnMuQ29udjJEVHJhbnNwb3NlKENIQU5ORUxTLCAzLCBwYWRkaW5nPVwic2FtZVwiLCBhY3RpdmF0aW9uPVwic2lnbW9pZFwiKShoKVxuIiwNCiAgICAiZGVjb2RlciA9IHRmLmtlcmFzLk1vZGVsKGRlY19pbiwgZGVjX291dCwgbmFtZT1cImRlY29kZXJcIilcbiIsDQogICAgImRlY29kZXIuc3VtbWFyeSgpIg0KICAgXQ0KICB9LA0KICB7DQogICAiY2VsbF90eXBlIjogImNvZGUiLA0KICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsDQogICAibWV0YWRhdGEiOiB7fSwNCiAgICJvdXRwdXRzIjogW10sDQogICAic291cmNlIjogWw0KICAgICJjbGFzcyBWQUUodGYua2VyYXMuTW9kZWwpOlxuIiwNCiAgICAiICAgIGRlZiBfX2luaXRfXyhzZWxmLCBlbmNvZGVyLCBkZWNvZGVyKTpcbiIsDQogICAgIiAgICAgICAgc3VwZXIoKS5fX2luaXRfXygpXG4iLA0KICAgICIgICAgICAgIHNlbGYuZW5jb2RlciA9IGVuY29kZXJcbiIsDQogICAgIiAgICAgICAgc2VsZi5kZWNvZGVyID0gZGVjb2RlclxuIiwNCiAgICAiXG4iLA0KICAgICIgICAgZGVmIGNhbGwoc2VsZiwgeCk6XG4iLA0KICAgICIgICAgICAgIG11LCBsb2dfdmFyID0gc2VsZi5lbmNvZGVyKHgpXG4iLA0KICAgICIgICAgICAgIGVwcyA9IHRmLnJhbmRvbS5ub3JtYWwodGYuc2hhcGUobXUpKVxuIiwNCiAgICAiICAgICAgICB6ID0gbXUgKyB0Zi5leHAoMC41ICogbG9nX3ZhcikgKiBlcHNcbiIsDQogICAgIiAgICAgICAgcmV0dXJuIHNlbGYuZGVjb2Rlcih6KSwgbXUsIGxvZ192YXJcbiIsDQogICAgIlxuIiwNCiAgICAiXG4iLA0KICAgICJ2YWUgPSBWQUUoZW5jb2RlciwgZGVjb2RlcikiDQogICBdDQogIH0sDQogIHsNCiAgICJjZWxsX3R5cGUiOiAiY29kZSIsDQogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwNCiAgICJtZXRhZGF0YSI6IHt9LA0KICAgIm91dHB1dHMiOiBbXSwNCiAgICJzb3VyY2UiOiBbDQogICAgImRlZiByZWNvbnN0cnVjdGlvbl9sb3NzKHgsIHhfcmVjb24pOlxuIiwNCiAgICAiICAgIGJjZSA9IHRmLmtlcmFzLmxvc3Nlcy5iaW5hcnlfY3Jvc3NlbnRyb3B5KHgsIHhfcmVjb24pXG4iLA0KICAgICIgICAgcmV0dXJuIHRmLnJlZHVjZV9tZWFuKHRmLnJlZHVjZV9zdW0oYmNlLCBheGlzPVsxLCAyXSkpXG4iLA0KICAgICJcbiIsDQogICAgIlxuIiwNCiAgICAiZGVmIGtsX2xvc3MobXUsIGxvZ192YXIpOlxuIiwNCiAgICAiICAgIGtsID0gLTAuNSAqIHRmLnJlZHVjZV9zdW0oMS4wICsgbG9nX3ZhciAtIHRmLnNxdWFyZShtdSkgLSB0Zi5leHAobG9nX3ZhciksIGF4aXM9MSlcbiIsDQogICAgIiAgICByZXR1cm4gdGYucmVkdWNlX21lYW4oa2wpIg0KICAgXQ0KICB9LA0KICB7DQogICAiY2VsbF90eXBlIjogImNvZGUiLA0KICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsDQogICAibWV0YWRhdGEiOiB7fSwNCiAgICJvdXRwdXRzIjogW10sDQogICAic291cmNlIjogWw0KICAgICJvcHRpbWl6ZXIgPSB0Zi5rZXJhcy5vcHRpbWl6ZXJzLkFkYW0obGVhcm5pbmdfcmF0ZT0xZS0zKVxuIiwNCiAgICAiXG4iLA0KICAgICJcbiIsDQogICAgIkB0Zi5mdW5jdGlvblxuIiwNCiAgICAiZGVmIHRyYWluX3N0ZXAoeCk6XG4iLA0KICAgICIgICAgd2l0aCB0Zi5HcmFkaWVudFRhcGUoKSBhcyB0YXBlOlxuIiwNCiAgICAiICAgICAgICB4X3JlY29uLCBtdSwgbG9nX3ZhciA9IHZhZSh4KVxuIiwNCiAgICAiICAgICAgICByZWMgPSByZWNvbnN0cnVjdGlvbl9sb3NzKHgsIHhfcmVjb24pXG4iLA0KICAgICIgICAgICAgIGtsID0ga2xfbG9zcyhtdSwgbG9nX3ZhcilcbiIsDQogICAgIiAgICAgICAgdG90YWwgPSByZWMgKyBrbFxuIiwNCiAgICAiICAgIGdyYWRzID0gdGFwZS5ncmFkaWVudCh0b3RhbCwgdmFlLnRyYWluYWJsZV92YXJpYWJsZXMpXG4iLA0KICAgICIgICAgb3B0aW1pemVyLmFwcGx5X2dyYWRpZW50cyh6aXAoZ3JhZHMsIHZhZS50cmFpbmFibGVfdmFyaWFibGVzKSlcbiIsDQogICAgIiAgICByZXR1cm4gdG90YWwsIHJlYywga2xcbiIsDQogICAgIlxuIiwNCiAgICAiXG4iLA0KICAgICJAdGYuZnVuY3Rpb25cbiIsDQogICAgImRlZiBldmFsX3N0ZXAoeCk6XG4iLA0KICAgICIgICAgeF9yZWNvbiwgbXUsIGxvZ192YXIgPSB2YWUoeClcbiIsDQogICAgIiAgICByZWMgPSByZWNvbnN0cnVjdGlvbl9sb3NzKHgsIHhfcmVjb24pXG4iLA0KICAgICIgICAga2wgPSBrbF9sb3NzKG11LCBsb2dfdmFyKVxuIiwNCiAgICAiICAgIHJldHVybiByZWMgKyBrbCwgcmVjLCBrbFxuIiwNCiAgICAiXG4iLA0KICAgICJcbiIsDQogICAgImRlZiBydW4oc3RlcCwgZHMpOlxuIiwNCiAgICAiICAgIHJldHVybiBucC5tZWFuKFtbZmxvYXQodikgZm9yIHYgaW4gc3RlcChiYXRjaCldIGZvciBiYXRjaCBpbiBkc10sIGF4aXM9MCkiDQogICBdDQogIH0sDQogIHsNCiAgICJjZWxsX3R5cGUiOiAiY29kZSIsDQogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwNCiAgICJtZXRhZGF0YSI6IHt9LA0KICAgIm91dHB1dHMiOiBbXSwNCiAgICJzb3VyY2UiOiBbDQogICAgIkVQT0NIUyA9IDYwXG4iLA0KICAgICJ0cmFpbl9oaXN0LCB2YWxfaGlzdCA9IFtdLCBbXVxuIiwNCiAgICAiXG4iLA0KICAgICJmb3IgZXBvY2ggaW4gcmFuZ2UoMSwgRVBPQ0hTICsgMSk6XG4iLA0KICAgICIgICAgdHJfdG90YWwsIHRyX3JlYywgdHJfa2wgPSBydW4odHJhaW5fc3RlcCwgdHJhaW5fZHMpXG4iLA0KICAgICIgICAgdmFfdG90YWwsIHZhX3JlYywgdmFfa2wgPSBydW4oZXZhbF9zdGVwLCB2YWxfZHMpXG4iLA0KICAgICIgICAgdHJhaW5faGlzdC5hcHBlbmQodHJfdG90YWwpXG4iLA0KICAgICIgICAgdmFsX2hpc3QuYXBwZW5kKHZhX3RvdGFsKVxuIiwNCiAgICAiICAgIHByaW50KGZcImVwb2NoIHtlcG9jaDowMmR9ICB0cmFpbiB7dHJfdG90YWw6LjJmfSAocmVjIHt0cl9yZWM6LjJmfSwga2wge3RyX2tsOi4yZn0pICB2YWwge3ZhX3RvdGFsOi4yZn1cIikiDQogICBdDQogIH0sDQogIHsNCiAgICJjZWxsX3R5cGUiOiAiY29kZSIsDQogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwNCiAgICJtZXRhZGF0YSI6IHt9LA0KICAgIm91dHB1dHMiOiBbXSwNCiAgICJzb3VyY2UiOiBbDQogICAgInRlX3RvdGFsLCB0ZV9yZWMsIHRlX2tsID0gcnVuKGV2YWxfc3RlcCwgdGVzdF9kcylcbiIsDQogICAgInByaW50KGZcInRlc3QgdG90YWwge3RlX3RvdGFsOi4yZn1cIilcbiIsDQogICAgInByaW50KGZcInRlc3QgcmVjICAge3RlX3JlYzouMmZ9XCIpXG4iLA0KICAgICJwcmludChmXCJ0ZXN0IGtsICAgIHt0ZV9rbDouMmZ9XCIpXG4iLA0KICAgICJcbiIsDQogICAgInBsdC5wbG90KHRyYWluX2hpc3QsIGxhYmVsPVwidHJhaW5cIilcbiIsDQogICAgInBsdC5wbG90KHZhbF9oaXN0LCBsYWJlbD1cInZhbGlkYXRpb25cIilcbiIsDQogICAgInBsdC54bGFiZWwoXCJlcG9jaFwiKVxuIiwNCiAgICAicGx0LnlsYWJlbChcImxvc3NcIilcbiIsDQogICAgInBsdC5sZWdlbmQoKVxuIiwNCiAgICAicGx0LnNob3coKSINCiAgIF0NCiAgfSwNCiAgew0KICAgImNlbGxfdHlwZSI6ICJjb2RlIiwNCiAgICJleGVjdXRpb25fY291bnQiOiBudWxsLA0KICAgIm1ldGFkYXRhIjoge30sDQogICAib3V0cHV0cyI6IFtdLA0KICAgInNvdXJjZSI6IFsNCiAgICAibiA9IDhcbiIsDQogICAgInJlY29uLCBfLCBfID0gdmFlKHhfdGVzdFs6bl0pXG4iLA0KICAgICJcbiIsDQogICAgInBsdC5maWd1cmUoZmlnc2l6ZT0oMiAqIG4sIDQpKVxuIiwNCiAgICAiZm9yIGkgaW4gcmFuZ2Uobik6XG4iLA0KICAgICIgICAgcGx0LnN1YnBsb3QoMiwgbiwgaSArIDEpXG4iLA0KICAgICIgICAgcGx0Lmltc2hvdyh4X3Rlc3RbaV0pXG4iLA0KICAgICIgICAgcGx0LmF4aXMoXCJvZmZcIilcbiIsDQogICAgIiAgICBwbHQuc3VicGxvdCgyLCBuLCBuICsgaSArIDEpXG4iLA0KICAgICIgICAgcGx0Lmltc2hvdyhyZWNvbltpXS5udW1weSgpKVxuIiwNCiAgICAiICAgIHBsdC5heGlzKFwib2ZmXCIpXG4iLA0KICAgICJwbHQuc2hvdygpIg0KICAgXQ0KICB9LA0KICB7DQogICAiY2VsbF90eXBlIjogImNvZGUiLA0KICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsDQogICAibWV0YWRhdGEiOiB7fSwNCiAgICJvdXRwdXRzIjogW10sDQogICAic291cmNlIjogWw0KICAgICJUT1RBTCA9IDQwXG4iLA0KICAgICJ6ID0gdGYucmFuZG9tLm5vcm1hbChzaGFwZT0oVE9UQUwsIExBVEVOVF9ESU0pKVxuIiwNCiAgICAiZ2VuZXJhdGVkID0gdmFlLmRlY29kZXIoeikubnVtcHkoKVxuIiwNCiAgICAiXG4iLA0KICAgICJwbHQuZmlndXJlKGZpZ3NpemU9KDE2LCA3KSlcbiIsDQogICAgImZvciBpIGluIHJhbmdlKFRPVEFMKTpcbiIsDQogICAgIiAgICBwbHQuc3VicGxvdCg1LCA4LCBpICsgMSlcbiIsDQogICAgIiAgICBwbHQuaW1zaG93KGdlbmVyYXRlZFtpXSlcbiIsDQogICAgIiAgICBwbHQuYXhpcyhcIm9mZlwiKVxuIiwNCiAgICAicGx0LnNob3coKSINCiAgIF0NCiAgfQ0KIF0sDQogIm1ldGFkYXRhIjogew0KICAia2VybmVsc3BlYyI6IHsNCiAgICJkaXNwbGF5X25hbWUiOiAiUHl0aG9uIDMiLA0KICAgImxhbmd1YWdlIjogInB5dGhvbiIsDQogICAibmFtZSI6ICJweXRob24zIg0KICB9LA0KICAibGFuZ3VhZ2VfaW5mbyI6IHsNCiAgICJuYW1lIjogInB5dGhvbiINCiAgfQ0KIH0sDQogIm5iZm9ybWF0IjogNCwNCiAibmJmb3JtYXRfbWlub3IiOiA0DQp9DQo=" download="uap_dl.ipynb">uap_dl.ipynb</a>
+<a href="data:application/x-ipynb+json;base64,ew0KICJjZWxscyI6IFsNCiAgew0KICAgImNlbGxfdHlwZSI6ICJjb2RlIiwNCiAgICJleGVjdXRpb25fY291bnQiOiBudWxsLA0KICAgIm1ldGFkYXRhIjoge30sDQogICAib3V0cHV0cyI6IFtdLA0KICAgInNvdXJjZSI6IFsNCiAgICAiaW1wb3J0IG9zXG4iLA0KICAgICJpbXBvcnQgcGF0aGxpYlxuIiwNCiAgICAiaW1wb3J0IHppcGZpbGVcbiIsDQogICAgImltcG9ydCBudW1weSBhcyBucFxuIiwNCiAgICAiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuIiwNCiAgICAiaW1wb3J0IHRlbnNvcmZsb3cgYXMgdGZcbiIsDQogICAgImZyb20gdGVuc29yZmxvdy5rZXJhcyBpbXBvcnQgbGF5ZXJzLCBtb2RlbHMiDQogICBdDQogIH0sDQogIHsNCiAgICJjZWxsX3R5cGUiOiAiY29kZSIsDQogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwNCiAgICJtZXRhZGF0YSI6IHt9LA0KICAgIm91dHB1dHMiOiBbXSwNCiAgICJzb3VyY2UiOiBbDQogICAgIndpdGggemlwZmlsZS5aaXBGaWxlKFwiQXVkaW8uemlwXCIsIFwiclwiKSBhcyB6ZjpcbiIsDQogICAgIiAgICB6Zi5leHRyYWN0YWxsKFwiLlwiKVxuIiwNCiAgICAiXG4iLA0KICAgICJEQVRBX0RJUiA9IHBhdGhsaWIuUGF0aChcIkF1ZGlvXCIpIg0KICAgXQ0KICB9LA0KICB7DQogICAiY2VsbF90eXBlIjogImNvZGUiLA0KICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsDQogICAibWV0YWRhdGEiOiB7fSwNCiAgICJvdXRwdXRzIjogW10sDQogICAic291cmNlIjogWw0KICAgICJ0cmFpbl9kcywgcmVzdF9kcyA9IHRmLmtlcmFzLnV0aWxzLmF1ZGlvX2RhdGFzZXRfZnJvbV9kaXJlY3RvcnkoXG4iLA0KICAgICIgICAgZGlyZWN0b3J5PURBVEFfRElSLFxuIiwNCiAgICAiICAgIGJhdGNoX3NpemU9MzIsXG4iLA0KICAgICIgICAgdmFsaWRhdGlvbl9zcGxpdD0wLjMsXG4iLA0KICAgICIgICAgc2VlZD0wLFxuIiwNCiAgICAiICAgIG91dHB1dF9zZXF1ZW5jZV9sZW5ndGg9MTYwMDAsXG4iLA0KICAgICIgICAgc3Vic2V0PVwiYm90aFwiLFxuIiwNCiAgICAiKVxuIiwNCiAgICAiXG4iLA0KICAgICJsYWJlbF9uYW1lcyA9IG5wLmFycmF5KHRyYWluX2RzLmNsYXNzX25hbWVzKVxuIiwNCiAgICAicHJpbnQobGFiZWxfbmFtZXMpXG4iLA0KICAgICJcbiIsDQogICAgInRlc3RfZHMgPSByZXN0X2RzLnNoYXJkKG51bV9zaGFyZHM9MywgaW5kZXg9MClcbiIsDQogICAgInZhbF9kcyA9IHJlc3RfZHMuc2hhcmQobnVtX3NoYXJkcz0zLCBpbmRleD0xKS5jb25jYXRlbmF0ZShyZXN0X2RzLnNoYXJkKG51bV9zaGFyZHM9MywgaW5kZXg9MikpIg0KICAgXQ0KICB9LA0KICB7DQogICAiY2VsbF90eXBlIjogImNvZGUiLA0KICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsDQogICAibWV0YWRhdGEiOiB7fSwNCiAgICJvdXRwdXRzIjogW10sDQogICAic291cmNlIjogWw0KICAgICJkZWYgc3F1ZWV6ZShhdWRpbywgbGFiZWxzKTpcbiIsDQogICAgIiAgICByZXR1cm4gdGYuc3F1ZWV6ZShhdWRpbywgYXhpcz0tMSksIGxhYmVsc1xuIiwNCiAgICAiXG4iLA0KICAgICJcbiIsDQogICAgInRyYWluX2RzID0gdHJhaW5fZHMubWFwKHNxdWVlemUsIHRmLmRhdGEuQVVUT1RVTkUpXG4iLA0KICAgICJ2YWxfZHMgPSB2YWxfZHMubWFwKHNxdWVlemUsIHRmLmRhdGEuQVVUT1RVTkUpXG4iLA0KICAgICJ0ZXN0X2RzID0gdGVzdF9kcy5tYXAoc3F1ZWV6ZSwgdGYuZGF0YS5BVVRPVFVORSkiDQogICBdDQogIH0sDQogIHsNCiAgICJjZWxsX3R5cGUiOiAiY29kZSIsDQogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwNCiAgICJtZXRhZGF0YSI6IHt9LA0KICAgIm91dHB1dHMiOiBbXSwNCiAgICJzb3VyY2UiOiBbDQogICAgImRlZiBnZXRfc3BlY3Ryb2dyYW0od2F2ZWZvcm0pOlxuIiwNCiAgICAiICAgIHNwZWMgPSB0Zi5zaWduYWwuc3RmdCh3YXZlZm9ybSwgZnJhbWVfbGVuZ3RoPTI1NSwgZnJhbWVfc3RlcD0xMjgpXG4iLA0KICAgICIgICAgc3BlYyA9IHRmLmFicyhzcGVjKVxuIiwNCiAgICAiICAgIHJldHVybiBzcGVjWy4uLiwgdGYubmV3YXhpc11cbiIsDQogICAgIlxuIiwNCiAgICAiXG4iLA0KICAgICJkZWYgdG9fc3BlY3Ryb2dyYW0oZHMpOlxuIiwNCiAgICAiICAgIHJldHVybiBkcy5tYXAobGFtYmRhIHgsIHk6IChnZXRfc3BlY3Ryb2dyYW0oeCksIHkpLCB0Zi5kYXRhLkFVVE9UVU5FKVxuIiwNCiAgICAiXG4iLA0KICAgICJcbiIsDQogICAgInRyYWluX3NwZWNfZHMgPSB0b19zcGVjdHJvZ3JhbSh0cmFpbl9kcykuY2FjaGUoKS5wcmVmZXRjaCh0Zi5kYXRhLkFVVE9UVU5FKVxuIiwNCiAgICAidmFsX3NwZWNfZHMgPSB0b19zcGVjdHJvZ3JhbSh2YWxfZHMpLmNhY2hlKCkucHJlZmV0Y2godGYuZGF0YS5BVVRPVFVORSlcbiIsDQogICAgInRlc3Rfc3BlY19kcyA9IHRvX3NwZWN0cm9ncmFtKHRlc3RfZHMpLmNhY2hlKCkucHJlZmV0Y2godGYuZGF0YS5BVVRPVFVORSkiDQogICBdDQogIH0sDQogIHsNCiAgICJjZWxsX3R5cGUiOiAiY29kZSIsDQogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwNCiAgICJtZXRhZGF0YSI6IHt9LA0KICAgIm91dHB1dHMiOiBbXSwNCiAgICJzb3VyY2UiOiBbDQogICAgImZvciBzcGVjLCBfIGluIHRyYWluX3NwZWNfZHMudGFrZSgxKTpcbiIsDQogICAgIiAgICBpbnB1dF9zaGFwZSA9IHNwZWMuc2hhcGVbMTpdXG4iLA0KICAgICJcbiIsDQogICAgIm51bV9sYWJlbHMgPSBsZW4obGFiZWxfbmFtZXMpXG4iLA0KICAgICJcbiIsDQogICAgIm5vcm1fbGF5ZXIgPSBsYXllcnMuTm9ybWFsaXphdGlvbigpXG4iLA0KICAgICJub3JtX2xheWVyLmFkYXB0KGRhdGE9dHJhaW5fc3BlY19kcy5tYXAobGFtYmRhIHNwZWMsIGxhYmVsOiBzcGVjKSlcbiIsDQogICAgIlxuIiwNCiAgICAibW9kZWwgPSBtb2RlbHMuU2VxdWVudGlhbChbXG4iLA0KICAgICIgICAgbGF5ZXJzLklucHV0KHNoYXBlPWlucHV0X3NoYXBlKSxcbiIsDQogICAgIiAgICBsYXllcnMuUmVzaXppbmcoMzIsIDMyKSxcbiIsDQogICAgIiAgICBub3JtX2xheWVyLFxuIiwNCiAgICAiICAgIGxheWVycy5Db252MkQoMzIsIDMsIGFjdGl2YXRpb249XCJyZWx1XCIpLFxuIiwNCiAgICAiICAgIGxheWVycy5Db252MkQoNjQsIDMsIGFjdGl2YXRpb249XCJyZWx1XCIpLFxuIiwNCiAgICAiICAgIGxheWVycy5NYXhQb29saW5nMkQoKSxcbiIsDQogICAgIiAgICBsYXllcnMuRHJvcG91dCgwLjI1KSxcbiIsDQogICAgIiAgICBsYXllcnMuRmxhdHRlbigpLFxuIiwNCiAgICAiICAgIGxheWVycy5EZW5zZSgxMjgsIGFjdGl2YXRpb249XCJyZWx1XCIpLFxuIiwNCiAgICAiICAgIGxheWVycy5Ecm9wb3V0KDAuNSksXG4iLA0KICAgICIgICAgbGF5ZXJzLkRlbnNlKG51bV9sYWJlbHMpLFxuIiwNCiAgICAiXSlcbiIsDQogICAgIlxuIiwNCiAgICAibW9kZWwuc3VtbWFyeSgpXG4iLA0KICAgICJcbiIsDQogICAgIm1vZGVsLmNvbXBpbGUoXG4iLA0KICAgICIgICAgb3B0aW1pemVyPXRmLmtlcmFzLm9wdGltaXplcnMuQWRhbSgpLFxuIiwNCiAgICAiICAgIGxvc3M9dGYua2VyYXMubG9zc2VzLlNwYXJzZUNhdGVnb3JpY2FsQ3Jvc3NlbnRyb3B5KGZyb21fbG9naXRzPVRydWUpLFxuIiwNCiAgICAiICAgIG1ldHJpY3M9W1wiYWNjdXJhY3lcIl0sXG4iLA0KICAgICIpIg0KICAgXQ0KICB9LA0KICB7DQogICAiY2VsbF90eXBlIjogImNvZGUiLA0KICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsDQogICAibWV0YWRhdGEiOiB7fSwNCiAgICJvdXRwdXRzIjogW10sDQogICAic291cmNlIjogWw0KICAgICJFUE9DSFMgPSAxMFxuIiwNCiAgICAiXG4iLA0KICAgICJoaXN0b3J5ID0gbW9kZWwuZml0KFxuIiwNCiAgICAiICAgIHRyYWluX3NwZWNfZHMsXG4iLA0KICAgICIgICAgdmFsaWRhdGlvbl9kYXRhPXZhbF9zcGVjX2RzLFxuIiwNCiAgICAiICAgIGVwb2Nocz1FUE9DSFMsXG4iLA0KICAgICIgICAgY2FsbGJhY2tzPXRmLmtlcmFzLmNhbGxiYWNrcy5FYXJseVN0b3BwaW5nKHZlcmJvc2U9MSwgcGF0aWVuY2U9MiksXG4iLA0KICAgICIpIg0KICAgXQ0KICB9LA0KICB7DQogICAiY2VsbF90eXBlIjogImNvZGUiLA0KICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsDQogICAibWV0YWRhdGEiOiB7fSwNCiAgICJvdXRwdXRzIjogW10sDQogICAic291cmNlIjogWw0KICAgICJ5X3Byb2IgPSBtb2RlbC5wcmVkaWN0KHRlc3Rfc3BlY19kcylcbiIsDQogICAgInlfcHJlZCA9IHRmLmFyZ21heCh5X3Byb2IsIGF4aXM9MSkubnVtcHkoKVxuIiwNCiAgICAieV90cnVlID0gbnAuY29uY2F0ZW5hdGUoW3kubnVtcHkoKSBmb3IgXywgeSBpbiB0ZXN0X3NwZWNfZHNdKVxuIiwNCiAgICAiXG4iLA0KICAgICJmb3IgdCwgcCBpbiB6aXAoeV90cnVlLCB5X3ByZWQpOlxuIiwNCiAgICAiICAgIHByaW50KGZcInRydWU6IHtsYWJlbF9uYW1lc1t0XX0gIHByZWQ6IHtsYWJlbF9uYW1lc1twXX1cIikiDQogICBdDQogIH0sDQogIHsNCiAgICJjZWxsX3R5cGUiOiAiY29kZSIsDQogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwNCiAgICJtZXRhZGF0YSI6IHt9LA0KICAgIm91dHB1dHMiOiBbXSwNCiAgICJzb3VyY2UiOiBbDQogICAgInBsdC5maWd1cmUoZmlnc2l6ZT0oMTIsIDQpKVxuIiwNCiAgICAicGx0LnN1YnBsb3QoMSwgMiwgMSlcbiIsDQogICAgInBsdC5wbG90KGhpc3RvcnkuZXBvY2gsIGhpc3RvcnkuaGlzdG9yeVtcImxvc3NcIl0sIGxhYmVsPVwidHJhaW5cIilcbiIsDQogICAgInBsdC5wbG90KGhpc3RvcnkuZXBvY2gsIGhpc3RvcnkuaGlzdG9yeVtcInZhbF9sb3NzXCJdLCBsYWJlbD1cInZhbGlkYXRpb25cIilcbiIsDQogICAgInBsdC54bGFiZWwoXCJlcG9jaFwiKVxuIiwNCiAgICAicGx0LnlsYWJlbChcImxvc3NcIilcbiIsDQogICAgInBsdC5sZWdlbmQoKVxuIiwNCiAgICAicGx0LnN1YnBsb3QoMSwgMiwgMilcbiIsDQogICAgInBsdC5wbG90KGhpc3RvcnkuZXBvY2gsIGhpc3RvcnkuaGlzdG9yeVtcImFjY3VyYWN5XCJdLCBsYWJlbD1cInRyYWluXCIpXG4iLA0KICAgICJwbHQucGxvdChoaXN0b3J5LmVwb2NoLCBoaXN0b3J5Lmhpc3RvcnlbXCJ2YWxfYWNjdXJhY3lcIl0sIGxhYmVsPVwidmFsaWRhdGlvblwiKVxuIiwNCiAgICAicGx0LnhsYWJlbChcImVwb2NoXCIpXG4iLA0KICAgICJwbHQueWxhYmVsKFwiYWNjdXJhY3lcIilcbiIsDQogICAgInBsdC5sZWdlbmQoKVxuIiwNCiAgICAicGx0LnNob3coKVxuIiwNCiAgICAiXG4iLA0KICAgICJwcmludChcInRlc3QgYWNjdXJhY3k6XCIsIG5wLm1lYW4oeV90cnVlID09IHlfcHJlZCkpXG4iLA0KICAgICJtb2RlbC5ldmFsdWF0ZSh0ZXN0X3NwZWNfZHMsIHJldHVybl9kaWN0PVRydWUpIg0KICAgXQ0KICB9DQogXSwNCiAibWV0YWRhdGEiOiB7DQogICJrZXJuZWxzcGVjIjogew0KICAgImRpc3BsYXlfbmFtZSI6ICJQeXRob24gMyIsDQogICAibGFuZ3VhZ2UiOiAicHl0aG9uIiwNCiAgICJuYW1lIjogInB5dGhvbjMiDQogIH0sDQogICJsYW5ndWFnZV9pbmZvIjogew0KICAgIm5hbWUiOiAicHl0aG9uIg0KICB9DQogfSwNCiAibmJmb3JtYXQiOiA0LA0KICJuYmZvcm1hdF9taW5vciI6IDQNCn0NCg==" download="uap_speechrec.ipynb">uap_speechrec.ipynb</a>
+</div>
+<section id="dl">
+<h2>Deep Learning</h2>
+<figure><figcaption><span>Import</span><button type="button">Salin</button></figcaption><pre><code>import os
+import numpy as np
+import tensorflow as tf
+import matplotlib.pyplot as plt
+from tensorflow.keras import layers
+from tensorflow.keras.utils import load_img, img_to_array
+from sklearn.model_selection import train_test_split</code></pre></figure>
+<figure><figcaption><span>Load data</span><button type="button">Salin</button></figcaption><pre><code>IMAGE_DIR = &quot;images&quot;
+IMG_SIZE = 64
+CHANNELS = 3
+SEED = 42
+MAX_IMAGES = 5000
+
+names = sorted(f for f in os.listdir(IMAGE_DIR) if f.lower().endswith((&quot;.png&quot;, &quot;.jpg&quot;, &quot;.jpeg&quot;)))[:MAX_IMAGES]
+images = np.stack([
+    img_to_array(load_img(os.path.join(IMAGE_DIR, n), target_size=(IMG_SIZE, IMG_SIZE)))
+    for n in names
+]).astype(&quot;float32&quot;) / 255.0
+print(images.shape)</code></pre></figure>
+<figure><figcaption><span>Split</span><button type="button">Salin</button></figcaption><pre><code>BATCH_SIZE = 32
+
+x_train, x_rest = train_test_split(images, test_size=0.2, random_state=SEED)
+x_val, x_test = train_test_split(x_rest, test_size=0.5, random_state=SEED)
+
+train_ds = tf.data.Dataset.from_tensor_slices(x_train).shuffle(len(x_train), seed=SEED).batch(BATCH_SIZE)
+val_ds = tf.data.Dataset.from_tensor_slices(x_val).batch(BATCH_SIZE)
+test_ds = tf.data.Dataset.from_tensor_slices(x_test).batch(BATCH_SIZE)
+print(len(x_train), len(x_val), len(x_test))</code></pre></figure>
+<figure><figcaption><span>Encoder</span><button type="button">Salin</button></figcaption><pre><code>LATENT_DIM = 32
+SMALL = IMG_SIZE // 4
+
+enc_in = layers.Input(shape=(IMG_SIZE, IMG_SIZE, CHANNELS))
+h = layers.Conv2D(32, 3, strides=2, padding=&quot;same&quot;, activation=&quot;relu&quot;)(enc_in)
+h = layers.Conv2D(64, 3, strides=2, padding=&quot;same&quot;, activation=&quot;relu&quot;)(h)
+h = layers.Flatten()(h)
+mu = layers.Dense(LATENT_DIM)(h)
+log_var = layers.Dense(LATENT_DIM)(h)
+encoder = tf.keras.Model(enc_in, [mu, log_var], name=&quot;encoder&quot;)
+encoder.summary()</code></pre></figure>
+<figure><figcaption><span>Decoder</span><button type="button">Salin</button></figcaption><pre><code>dec_in = layers.Input(shape=(LATENT_DIM,))
+h = layers.Dense(SMALL * SMALL * 64, activation=&quot;relu&quot;)(dec_in)
+h = layers.Reshape((SMALL, SMALL, 64))(h)
+h = layers.Conv2DTranspose(64, 3, strides=2, padding=&quot;same&quot;, activation=&quot;relu&quot;)(h)
+h = layers.Conv2DTranspose(32, 3, strides=2, padding=&quot;same&quot;, activation=&quot;relu&quot;)(h)
+dec_out = layers.Conv2DTranspose(CHANNELS, 3, padding=&quot;same&quot;, activation=&quot;sigmoid&quot;)(h)
+decoder = tf.keras.Model(dec_in, dec_out, name=&quot;decoder&quot;)
+decoder.summary()</code></pre></figure>
+<figure><figcaption><span>VAE</span><button type="button">Salin</button></figcaption><pre><code>class VAE(tf.keras.Model):
+    def __init__(self, encoder, decoder):
+        super().__init__()
+        self.encoder = encoder
+        self.decoder = decoder
+
+    def call(self, x):
+        mu, log_var = self.encoder(x)
+        eps = tf.random.normal(tf.shape(mu))
+        z = mu + tf.exp(0.5 * log_var) * eps
+        return self.decoder(z), mu, log_var
+
+
+vae = VAE(encoder, decoder)</code></pre></figure>
+<figure><figcaption><span>Loss</span><button type="button">Salin</button></figcaption><pre><code>def reconstruction_loss(x, x_recon):
+    bce = tf.keras.losses.binary_crossentropy(x, x_recon)
+    return tf.reduce_mean(tf.reduce_sum(bce, axis=[1, 2]))
+
+
+def kl_loss(mu, log_var):
+    kl = -0.5 * tf.reduce_sum(1.0 + log_var - tf.square(mu) - tf.exp(log_var), axis=1)
+    return tf.reduce_mean(kl)</code></pre></figure>
+<figure><figcaption><span>Train and eval step</span><button type="button">Salin</button></figcaption><pre><code>optimizer = tf.keras.optimizers.Adam(learning_rate=1e-3)
+
+
+@tf.function
+def train_step(x):
+    with tf.GradientTape() as tape:
+        x_recon, mu, log_var = vae(x)
+        rec = reconstruction_loss(x, x_recon)
+        kl = kl_loss(mu, log_var)
+        total = rec + kl
+    grads = tape.gradient(total, vae.trainable_variables)
+    optimizer.apply_gradients(zip(grads, vae.trainable_variables))
+    return total, rec, kl
+
+
+@tf.function
+def eval_step(x):
+    x_recon, mu, log_var = vae(x)
+    rec = reconstruction_loss(x, x_recon)
+    kl = kl_loss(mu, log_var)
+    return rec + kl, rec, kl
+
+
+def run(step, ds):
+    return np.mean([[float(v) for v in step(batch)] for batch in ds], axis=0)</code></pre></figure>
+<figure><figcaption><span>Training</span><button type="button">Salin</button></figcaption><pre><code>EPOCHS = 60
+train_hist, val_hist = [], []
+
+for epoch in range(1, EPOCHS + 1):
+    tr_total, tr_rec, tr_kl = run(train_step, train_ds)
+    va_total, va_rec, va_kl = run(eval_step, val_ds)
+    train_hist.append(tr_total)
+    val_hist.append(va_total)
+    print(f&quot;epoch {epoch:02d}  train {tr_total:.2f} (rec {tr_rec:.2f}, kl {tr_kl:.2f})  val {va_total:.2f}&quot;)</code></pre></figure>
+<figure><figcaption><span>Test and loss curve</span><button type="button">Salin</button></figcaption><pre><code>te_total, te_rec, te_kl = run(eval_step, test_ds)
+print(f&quot;test total {te_total:.2f}&quot;)
+print(f&quot;test rec   {te_rec:.2f}&quot;)
+print(f&quot;test kl    {te_kl:.2f}&quot;)
+
+plt.plot(train_hist, label=&quot;train&quot;)
+plt.plot(val_hist, label=&quot;validation&quot;)
+plt.xlabel(&quot;epoch&quot;)
+plt.ylabel(&quot;loss&quot;)
+plt.legend()
+plt.show()</code></pre></figure>
+<figure><figcaption><span>Reconstruction</span><button type="button">Salin</button></figcaption><pre><code>n = 8
+recon, _, _ = vae(x_test[:n])
+
+plt.figure(figsize=(2 * n, 4))
+for i in range(n):
+    plt.subplot(2, n, i + 1)
+    plt.imshow(x_test[i])
+    plt.axis(&quot;off&quot;)
+    plt.subplot(2, n, n + i + 1)
+    plt.imshow(recon[i].numpy())
+    plt.axis(&quot;off&quot;)
+plt.show()</code></pre></figure>
+<figure><figcaption><span>Generate</span><button type="button">Salin</button></figcaption><pre><code>TOTAL = 40
+z = tf.random.normal(shape=(TOTAL, LATENT_DIM))
+generated = vae.decoder(z).numpy()
+
+plt.figure(figsize=(16, 7))
+for i in range(TOTAL):
+    plt.subplot(5, 8, i + 1)
+    plt.imshow(generated[i])
+    plt.axis(&quot;off&quot;)
+plt.show()</code></pre></figure>
+</section>
+<section id="speechrec">
+<h2>Speech Recognition</h2>
+<figure><figcaption><span>Import</span><button type="button">Salin</button></figcaption><pre><code>import os
+import pathlib
+import zipfile
+import numpy as np
+import matplotlib.pyplot as plt
+import tensorflow as tf
+from tensorflow.keras import layers, models</code></pre></figure>
+<figure><figcaption><span>Load data</span><button type="button">Salin</button></figcaption><pre><code>with zipfile.ZipFile(&quot;Audio.zip&quot;, &quot;r&quot;) as zf:
+    zf.extractall(&quot;.&quot;)
+
+DATA_DIR = pathlib.Path(&quot;Audio&quot;)</code></pre></figure>
+<figure><figcaption><span>Split 70 / 20 / 10</span><button type="button">Salin</button></figcaption><pre><code>train_ds, rest_ds = tf.keras.utils.audio_dataset_from_directory(
+    directory=DATA_DIR,
+    batch_size=32,
+    validation_split=0.3,
+    seed=0,
+    output_sequence_length=16000,
+    subset=&quot;both&quot;,
+)
+
+label_names = np.array(train_ds.class_names)
+print(label_names)
+
+test_ds = rest_ds.shard(num_shards=3, index=0)
+val_ds = rest_ds.shard(num_shards=3, index=1).concatenate(rest_ds.shard(num_shards=3, index=2))</code></pre></figure>
+<figure><figcaption><span>Squeeze</span><button type="button">Salin</button></figcaption><pre><code>def squeeze(audio, labels):
+    return tf.squeeze(audio, axis=-1), labels
+
+
+train_ds = train_ds.map(squeeze, tf.data.AUTOTUNE)
+val_ds = val_ds.map(squeeze, tf.data.AUTOTUNE)
+test_ds = test_ds.map(squeeze, tf.data.AUTOTUNE)</code></pre></figure>
+<figure><figcaption><span>Spectrogram</span><button type="button">Salin</button></figcaption><pre><code>def get_spectrogram(waveform):
+    spec = tf.signal.stft(waveform, frame_length=255, frame_step=128)
+    spec = tf.abs(spec)
+    return spec[..., tf.newaxis]
+
+
+def to_spectrogram(ds):
+    return ds.map(lambda x, y: (get_spectrogram(x), y), tf.data.AUTOTUNE)
+
+
+train_spec_ds = to_spectrogram(train_ds).cache().prefetch(tf.data.AUTOTUNE)
+val_spec_ds = to_spectrogram(val_ds).cache().prefetch(tf.data.AUTOTUNE)
+test_spec_ds = to_spectrogram(test_ds).cache().prefetch(tf.data.AUTOTUNE)</code></pre></figure>
+<figure><figcaption><span>CNN</span><button type="button">Salin</button></figcaption><pre><code>for spec, _ in train_spec_ds.take(1):
+    input_shape = spec.shape[1:]
+
+num_labels = len(label_names)
+
+norm_layer = layers.Normalization()
+norm_layer.adapt(data=train_spec_ds.map(lambda spec, label: spec))
+
+model = models.Sequential([
+    layers.Input(shape=input_shape),
+    layers.Resizing(32, 32),
+    norm_layer,
+    layers.Conv2D(32, 3, activation=&quot;relu&quot;),
+    layers.Conv2D(64, 3, activation=&quot;relu&quot;),
+    layers.MaxPooling2D(),
+    layers.Dropout(0.25),
+    layers.Flatten(),
+    layers.Dense(128, activation=&quot;relu&quot;),
+    layers.Dropout(0.5),
+    layers.Dense(num_labels),
+])
+
+model.summary()
+
+model.compile(
+    optimizer=tf.keras.optimizers.Adam(),
+    loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+    metrics=[&quot;accuracy&quot;],
+)</code></pre></figure>
+<figure><figcaption><span>Train</span><button type="button">Salin</button></figcaption><pre><code>EPOCHS = 10
+
+history = model.fit(
+    train_spec_ds,
+    validation_data=val_spec_ds,
+    epochs=EPOCHS,
+    callbacks=tf.keras.callbacks.EarlyStopping(verbose=1, patience=2),
+)</code></pre></figure>
+<figure><figcaption><span>Predict</span><button type="button">Salin</button></figcaption><pre><code>y_prob = model.predict(test_spec_ds)
+y_pred = tf.argmax(y_prob, axis=1).numpy()
+y_true = np.concatenate([y.numpy() for _, y in test_spec_ds])
+
+for t, p in zip(y_true, y_pred):
+    print(f&quot;true: {label_names[t]}  pred: {label_names[p]}&quot;)</code></pre></figure>
+<figure><figcaption><span>Evaluate</span><button type="button">Salin</button></figcaption><pre><code>plt.figure(figsize=(12, 4))
+plt.subplot(1, 2, 1)
+plt.plot(history.epoch, history.history[&quot;loss&quot;], label=&quot;train&quot;)
+plt.plot(history.epoch, history.history[&quot;val_loss&quot;], label=&quot;validation&quot;)
+plt.xlabel(&quot;epoch&quot;)
+plt.ylabel(&quot;loss&quot;)
+plt.legend()
+plt.subplot(1, 2, 2)
+plt.plot(history.epoch, history.history[&quot;accuracy&quot;], label=&quot;train&quot;)
+plt.plot(history.epoch, history.history[&quot;val_accuracy&quot;], label=&quot;validation&quot;)
+plt.xlabel(&quot;epoch&quot;)
+plt.ylabel(&quot;accuracy&quot;)
+plt.legend()
+plt.show()
+
+print(&quot;test accuracy:&quot;, np.mean(y_true == y_pred))
+model.evaluate(test_spec_ds, return_dict=True)</code></pre></figure>
+</section>
+</main>
+<script>
+document.querySelectorAll('figure').forEach(function (f) {
+  var b = f.querySelector('button'), t = f.querySelector('code').textContent;
+  b.addEventListener('click', function () {
+    function ok() { b.textContent = 'Tersalin'; setTimeout(function () { b.textContent = 'Salin'; }, 1200); }
+    function alt() {
+      var a = document.createElement('textarea');
+      a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
+      document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { b.textContent = 'Gagal'; }
+      document.body.removeChild(a);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, alt); else alt();
+  });
+});
+</script>
+</body>
+</html>

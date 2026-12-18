@@ -1,5 +1,5 @@
-const CACHE = 'uap-v2';
-const ASET = ['./', './index.html', './manifest.json', './icon.svg', './uap_dl.ipynb', './uap_speechrec.ipynb'];
+const CACHE = 'uap-v3';
+const ASET = ['./', './index.html', './manifest.json', './icon.svg', './uap_dl.ipynb', './uap_speechrec.ipynb', './uap-offline.html'];
 const TUNGGU = 3000;
 
 self.addEventListener('install', (e) => {
