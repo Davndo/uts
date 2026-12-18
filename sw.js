@@ -1,22 +1,8 @@
-const CACHE = 'catatan-web-v11';
-const ASET = ['./', './index.html', './manifest.json', './icon.svg'];
-const OCR = [
-  './ocr/tesseract.min.js',
-  './ocr/worker.min.js',
-  './ocr/tesseract-core-simd-lstm.wasm.js',
-  './ocr/tesseract-core-lstm.wasm.js',
-  './ocr/lang/ind.traineddata.gz',
-  './ocr/lang/eng.traineddata.gz',
-  './ocr/pdf.min.js',
-  './ocr/pdf.worker.min.js'
-];
+const CACHE = 'uap-v1';
+const ASET = ['./', './index.html', './manifest.json', './icon.svg', './uap_dl.ipynb', './uap_speechrec.ipynb'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE)
-      .then((c) => c.addAll(ASET).then(() => Promise.all(OCR.map((u) => c.add(u).catch(() => {})))))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASET)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -30,17 +16,14 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((hit) => {
-      if (hit) return hit;
-      return fetch(e.request)
-        .then((res) => {
-          if (res && res.ok && new URL(e.request.url).origin === location.origin) {
-            const salinan = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, salinan));
-          }
-          return res;
-        })
-        .catch(() => (e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error()));
-    })
+    fetch(e.request)
+      .then((res) => {
+        if (res && res.ok && new URL(e.request.url).origin === location.origin) {
+          const salinan = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, salinan));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || (e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
   );
 });
